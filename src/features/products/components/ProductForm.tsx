@@ -8,7 +8,7 @@ import type { ProductInput } from "../types";
 export const productFormSchema = z.object({
   title: z.string().trim().min(3, "Минимум 3 символа"),
   description: z.string().trim().min(10, "Добавьте описание длиннее"),
-  price: z.coerce.number().positive("Цена должна быть больше 0"),
+  price: z.number().positive("Цена должна быть больше 0"),
   category: z.string().trim().min(2, "Категория обязательна"),
   imageUrl: z
     .string()
@@ -108,7 +108,7 @@ export function ProductForm({ defaultValues, onSubmit, submitLabel }: Props) {
             type="number"
             min="0"
             step="0.01"
-            {...register("price")}
+            {...register("price", { valueAsNumber: true })}
             className="rounded-xl border border-slate-200 px-4 py-2 text-sm outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-200"
           />
           {renderFieldError(errors.price)}
